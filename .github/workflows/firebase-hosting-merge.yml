@@ -1,5 +1,5 @@
-# 1학년용 Firebase 프로젝트를 만든 뒤 projectId·시크릿 이름을 바꾸고 push 트리거를 다시 켠다.
-# (그 전까지는 손으로만 실행: workflow_dispatch)
+# Firebase Hosting(mathmon1)에 배포한다. 필요한 시크릿: FIREBASE_SERVICE_ACCOUNT_MATHMON1
+# 시크릿을 등록하기 전까지는 손으로만 실행(workflow_dispatch). 등록 뒤 push 트리거를 켠다.
 name: Deploy to Firebase Hosting on merge
 on:
   workflow_dispatch:
@@ -16,6 +16,6 @@ jobs:
       - uses: FirebaseExtended/action-hosting-deploy@v0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
-          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MATHMON_EDC1C }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_MATHMON1 }}
           channelId: live
-          projectId: mathmon-edc1c
+          projectId: mathmon1
