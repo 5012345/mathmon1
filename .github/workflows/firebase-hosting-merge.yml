@@ -1,7 +1,9 @@
 # Firebase Hosting(mathmon1)에 배포한다. 필요한 시크릿: FIREBASE_SERVICE_ACCOUNT_MATHMON1
-# 시크릿을 등록하기 전까지는 손으로만 실행(workflow_dispatch). 등록 뒤 push 트리거를 켠다.
+# main 에 올리면 자동 배포. Actions 탭에서 손으로도 실행할 수 있다(workflow_dispatch).
 name: Deploy to Firebase Hosting on merge
 on:
+  push:
+    branches: [main]
   workflow_dispatch:
 jobs:
   build_and_deploy:
